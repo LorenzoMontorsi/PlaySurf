@@ -84,6 +84,10 @@ object Core {
         // GPU allocations), the phone swaps, the frame rate collapses and Android kills the game.
         // The node lives under Video > Vulkan; "Video@@VRAM..." matched nothing.
         a.settingsSet("Video@@Vulkan@@VRAM allocation limit (MB)", "2048")
+        // The core's "RPCS3 Alternative Scheduler" pins six SPU threads to a few big cores and
+        // leaves the rest idle (GTA V: SPUs at 75% each, 2 cores idle, the PPU queued for a CPU
+        // 44% of the time). ARMSX3 lets Android's scheduler place them, for the same reason.
+        a.settingsSet("Core@@Thread Scheduler Mode", "\"Operating System\"")
     }
 
     /** Copies an asset folder to [dest] once per app version. */
