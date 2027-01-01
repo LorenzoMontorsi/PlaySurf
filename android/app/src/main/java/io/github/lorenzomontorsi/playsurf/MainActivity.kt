@@ -47,7 +47,11 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(buildUi())
-        handleLaunch(intent)
+        // Only a fresh launch starts a game. When Android recreates this activity (after the
+        // game process was killed, say) the task's intent still carries the old extras, and
+        // acting on them would boot the game again by itself.
+        val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (savedInstanceState == null && !fromHistory) handleLaunch(intent)
     }
 
     override fun onNewIntent(intent: Intent) {

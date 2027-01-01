@@ -1,0 +1,29 @@
+diff --git a/rpcs3/Emu/RSX/VK/VKProgramPipeline.cpp b/rpcs3/Emu/RSX/VK/VKProgramPipeline.cpp
+index 6f09556..0d0c0d7 100644
+--- a/rpcs3/Emu/RSX/VK/VKProgramPipeline.cpp
++++ b/rpcs3/Emu/RSX/VK/VKProgramPipeline.cpp
+@@ -1,4 +1,6 @@
+ #include "stdafx.h"
++#include <thread>
++#include <chrono>
+ #include "Utilities/mutex.h"
+ #include "VKProgramPipeline.h"
+ #include "VKResourceManager.h"
+@@ -429,6 +431,17 @@ namespace vk
+ 				VkComputePipelineCreateInfo create_info = *p_compute_info;
+ 				create_info.layout = m_pipeline_layout;
+ 				result = vkCreateComputePipelines(m_device, cache, 1, &create_info, nullptr, &m_pipeline);
++
++				// PlaySurf: Qualcomm's driver can fail a trivial compute pipeline with
++				// VK_ERROR_UNKNOWN (GTA V, cs_shuffle_16, Adreno 735). A compute failure is fatal
++				// here, so try again without the pipeline cache and after a short pause first.
++				for (int attempt = 0; result != VK_SUCCESS && result != VK_ERROR_DEVICE_LOST && attempt < 3; ++attempt)
++				{
++					rsx_log.warning("VK: compute pipeline creation failed (VkResult %d), retry %d", static_cast<s32>(result), attempt + 1);
++					if (attempt) std::this_thread::sleep_for(std::chrono::milliseconds(20 * attempt));
++					m_pipeline = VK_NULL_HANDLE;
++					result = vkCreateComputePipelines(m_device, VK_NULL_HANDLE, 1, &create_info, nullptr, &m_pipeline);
++				}
+ 			}
+ 
+ 			if (result != VK_SUCCESS)
