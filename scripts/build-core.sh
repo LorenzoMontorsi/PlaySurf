@@ -97,9 +97,11 @@ fi
 export ANDROID_HOME="$SDK" NDK_VERSION CMAKE_VERSION ANDROID_API
 export PATH="$CM:$PATH"
 bash android/stamp-git-version.sh
-if [ ! -f build-android/build.ninja ]; then
+# No C++20 module scanning: RPCS3 has no modules, and the scan puts "@<obj>.modmap" response
+# files in the compile commands, which android/spu_codegen_identity.py replays outside ninja.
+if [ ! -f build-android/build.ninja ] || ! grep -q '^CMAKE_CXX_SCAN_FOR_MODULES:BOOL=OFF' build-android/CMakeCache.txt; then
     echo "== configure"
-    bash android/configure.sh -DARMSX3_ARM_MARCH="$ARM_MARCH"
+    bash android/configure.sh -DARMSX3_ARM_MARCH="$ARM_MARCH" -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
 fi
 echo "== build core ($JOBS jobs)"
 ninja -C build-android -j "$JOBS" android/libarmsx3-core.so
