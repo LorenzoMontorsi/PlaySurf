@@ -34,6 +34,7 @@ object Core {
         if (!ARMSX3.instance.openLibrary(lib.absolutePath)) { error = "core failed to load"; Log.e(TAG, error!!); return false }
 
         root = dataDir(app).apply { mkdirs() }
+        bindDriver(app)
         File(root, ".nomedia").createNewFile()
         copyAssets(app, "Icons", File(root, "config/Icons"))
         runCatching { ARMSX3.instance.setPrivateCacheDir(app.cacheDir.absolutePath) }
@@ -55,6 +56,21 @@ object Core {
     }
 
     /**
+     * A custom Vulkan driver (Turnip, or a newer Qualcomm build) in files/drivers/<name>/, an
+     * adrenotools package: meta.json names the library. files/drivers/active holds the name of the
+     * one in use; no file means the system driver. Bound before anything touches Vulkan.
+     */
+    private fun bindDriver(app: Context) {
+        val name = runCatching { File(app.filesDir, "drivers/active").readText().trim() }.getOrNull()
+        if (name.isNullOrEmpty()) return
+        val dir = File(app.filesDir, "drivers/$name")
+        val lib = runCatching { org.json.JSONObject(File(dir, "meta.json").readText()).getString("libraryName") }.getOrNull()
+        if (lib == null || !File(dir, lib).exists()) { Log.w(TAG, "driver $name: no library"); return }
+        val ok = runCatching { ARMSX3.instance.setCustomDriver(dir.absolutePath, lib, app.applicationInfo.nativeLibraryDir) }.getOrDefault(false)
+        Log.i(TAG, "custom driver $name ($lib): ${if (ok) "bound" else "failed, system driver in use"}")
+    }
+
+    /**
      * Settings where PlaySurf departs from RPCS3's desktop defaults, the same choices ARMSX3's
      * app makes (com.armsx2.config.Settings): written at every start, before any boot.
      */
@@ -64,7 +80,10 @@ object Core {
         // interpreter pipelines (hours on Adreno) and the uber-shader fails on some drivers.
         a.settingsSet("Video@@Shader Mode", "\"Async Recompiler (multi-threaded)\"")
         a.settingsSet("Video@@MSAA", "\"Disabled\"")
-        a.settingsSet("Video@@VRAM allocation limit (MB)", "2048")
+        // Without a cap the texture cache keeps growing (GTA V passed 11 GB of system memory in
+        // GPU allocations), the phone swaps, the frame rate collapses and Android kills the game.
+        // The node lives under Video > Vulkan; "Video@@VRAM..." matched nothing.
+        a.settingsSet("Video@@Vulkan@@VRAM allocation limit (MB)", "2048")
     }
 
     /** Copies an asset folder to [dest] once per app version. */

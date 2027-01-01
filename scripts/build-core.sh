@@ -114,7 +114,8 @@ echo "== build JNI glue"
     -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM="android-$ANDROID_API" -DANDROID_STL=c++_static \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM="$CM/ninja" \
     -DARMSX3_DIR="$SRC" > /dev/null
-ninja -C "$WORK/build-jni" -j "$JOBS" armsx3-jni
+# plus adrenotools' hook libraries, which load a custom Vulkan driver (Turnip)
+ninja -C "$WORK/build-jni" -j "$JOBS" armsx3-jni hook_impl main_hook file_redirect_hook gsl_alloc_hook
 
 # ------------------------------------------------------------------ stage
 
@@ -123,6 +124,9 @@ OUT="$REPO/android/app/src/main/jniLibs/arm64-v8a"
 mkdir -p "$OUT" "$REPO/dist"
 "$STRIP" --strip-unneeded -o "$OUT/libarmsx3-core.so" build-android/android/libarmsx3-core.so
 "$STRIP" --strip-unneeded -o "$OUT/libarmsx3-jni.so" "$WORK/build-jni/libarmsx3-jni.so"
+for h in hook_impl main_hook file_redirect_hook gsl_alloc_hook; do
+    "$STRIP" --strip-unneeded -o "$OUT/lib$h.so" "$(find "$WORK/build-jni" -name "lib$h.so" | head -1)"
+done
 echo "armsx3 $REV patches $SUM" > "$REPO/dist/core-version.txt"
 # the core's own overlay images (button glyphs, save icons), copied to <root>/config/Icons by the app
 ASSETS="$REPO/android/app/src/main/assets"

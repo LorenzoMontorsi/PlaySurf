@@ -13,6 +13,8 @@ class ARMSX3 {
     external fun openLibrary(path: String): Boolean
     external fun initialize(rootDir: String, user: String, socInfo: String): Boolean
     external fun setPrivateCacheDir(dir: String)
+    /** Binds a custom Vulkan driver through adrenotools; an empty path goes back to the system one. */
+    external fun setCustomDriver(path: String, libraryName: String, hookDir: String): Boolean
     external fun installFw(fd: Int, progressId: Long): Boolean
     external fun install(fd: Int, progressId: Long): Boolean
     external fun installKey(fd: Int, requestId: Long, gamePath: String): Boolean
