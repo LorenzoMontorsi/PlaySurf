@@ -40,6 +40,7 @@ class GameActivity : Activity(), SurfaceHolder.Callback {
     private var surfaceSeen = false
     private var booted = false
     private var wasRunning = false
+    private var stoppedTicks = 0
     private var lastFrames = 0L
     private var lastTick = 0L
 
@@ -109,7 +110,12 @@ class GameActivity : Activity(), SurfaceHolder.Callback {
             if (Core.ready && booted) {
                 val state = EmulatorState.fromInt(ARMSX3.instance.getState())
                 if (state == EmulatorState.Running) wasRunning = true
-                if (wasRunning && state == EmulatorState.Stopped) { quit(); return }
+                // A game that starts another executable (an intro, a launcher, exitspawn) stops
+                // the emulator for a moment before it boots the next one: only a stop that
+                // lasts, with no restart queued, is the game ending.
+                val restarting = runCatching { ARMSX3.instance.isRestartPending() }.getOrDefault(false)
+                stoppedTicks = if (state == EmulatorState.Stopped && !restarting) stoppedTicks + 1 else 0
+                if (wasRunning && stoppedTicks >= 8) { quit(); return }
                 val now = System.nanoTime()
                 val frames = ARMSX3.instance.getPresentedFrames()
                 if (lastTick != 0L && frames > lastFrames) {

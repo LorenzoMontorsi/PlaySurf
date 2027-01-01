@@ -124,4 +124,7 @@ mkdir -p "$OUT" "$REPO/dist"
 "$STRIP" --strip-unneeded -o "$OUT/libarmsx3-core.so" build-android/android/libarmsx3-core.so
 "$STRIP" --strip-unneeded -o "$OUT/libarmsx3-jni.so" "$WORK/build-jni/libarmsx3-jni.so"
 echo "armsx3 $REV patches $SUM" > "$REPO/dist/core-version.txt"
+# the core's own overlay images (button glyphs, save icons), copied to <root>/config/Icons by the app
+ASSETS="$REPO/android/app/src/main/assets"
+rm -rf "$ASSETS/Icons" && mkdir -p "$ASSETS" && cp -r bin/Icons "$ASSETS/Icons"
 ls -lh "$OUT"

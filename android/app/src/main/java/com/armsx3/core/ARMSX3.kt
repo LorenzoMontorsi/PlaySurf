@@ -30,6 +30,7 @@ class ARMSX3 {
     external fun systemInfo(): String
     external fun takeGameError(): String
     external fun getState(): Int
+    external fun isRestartPending(): Boolean
     external fun kill()
     external fun resume()
     external fun pause()
