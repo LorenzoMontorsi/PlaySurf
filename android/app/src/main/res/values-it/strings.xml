@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Giochi PS3 sul telefono, con i controlli di WindSurf</string>
+    <string name="fw_missing">Firmware PS3: non installato. Serve ai giochi.</string>
+    <string name="fw_installed">Firmware PS3 %1$s installato</string>
+    <string name="fw_download">Scarica il firmware da Sony</string>
+    <string name="fw_from_file">Da file (PS3UPDAT.PUP)…</string>
+    <string name="fw_contacting">Chiedo la versione attuale al server aggiornamenti Sony…</string>
+    <string name="fw_downloading">Scarico il software di sistema %1$s da Sony…</string>
+    <string name="fw_downloading_mb">Software di sistema %1$s: %2$d di %3$d MB</string>
+    <string name="fw_download_failed">Download non riuscito: %1$s</string>
+    <string name="fw_installing">Installo il firmware PS3</string>
+    <string name="fw_needed">Prima installa il firmware PS3.</string>
+    <string name="perm_text">PlaySurf legge i giochi dove sono (cartelle, .iso, .pkg): consenti l\'accesso a tutti i file.</string>
+    <string name="perm_button">Consenti accesso ai file</string>
+    <string name="install_pkg">Installa PKG…</string>
+    <string name="install_pkg_question">Installare questo pacchetto nell\'hard disk della PS3?</string>
+    <string name="install">Installa</string>
+    <string name="installing">Installo %1$s</string>
+    <string name="add_folder">Aggiungi cartella…</string>
+    <string name="refresh">Aggiorna</string>
+    <string name="games">Giochi</string>
+    <string name="no_games">Ancora nessun gioco. Metti i dump dei dischi (cartelle con PS3_GAME), file .iso o .pkg in %1$s, oppure aggiungi una cartella.</string>
+    <string name="kind_disc">Disco</string>
+    <string name="kind_iso">ISO</string>
+    <string name="kind_installed">Installato</string>
+    <string name="kind_pkg">Pacchetto, tocca per installare</string>
+    <string name="starting_core">Avvio il core PS3…</string>
+    <string name="booting">Avvio %1$s…\nIl primo avvio compila il codice del gioco e può richiedere diversi minuti.</string>
+    <string name="boot_failed">Il gioco non è partito: %1$s</string>
+    <string name="done">Fatto</string>
+    <string name="failed">Non riuscito</string>
+    <string name="reset">Ripristina</string>
+    <string name="menu_resume">Riprendi</string>
+    <string name="menu_hide_pad">Nascondi i controlli a schermo</string>
+    <string name="menu_show_pad">Mostra i controlli a schermo</string>
+    <string name="menu_edit_pad">Modifica la disposizione dei controlli</string>
+    <string name="menu_fps">Mostra/nascondi FPS</string>
+    <string name="menu_quit">Esci dal gioco</string>
+</resources>

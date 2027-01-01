@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PlaySurf</string>
+    <string name="tagline">PS3 games on your phone, with WindSurf\'s controls</string>
+    <string name="fw_missing">PS3 firmware: not installed. Games need it.</string>
+    <string name="fw_installed">PS3 firmware %1$s installed</string>
+    <string name="fw_download">Download firmware from Sony</string>
+    <string name="fw_from_file">From file (PS3UPDAT.PUP)…</string>
+    <string name="fw_contacting">Asking Sony\'s update server for the current version…</string>
+    <string name="fw_downloading">Downloading system software %1$s from Sony…</string>
+    <string name="fw_downloading_mb">System software %1$s: %2$d of %3$d MB</string>
+    <string name="fw_download_failed">Download failed: %1$s</string>
+    <string name="fw_installing">Installing the PS3 firmware</string>
+    <string name="fw_needed">Install the PS3 firmware first.</string>
+    <string name="perm_text">PlaySurf reads your games where they are (folders, .iso, .pkg): allow access to all files.</string>
+    <string name="perm_button">Allow file access</string>
+    <string name="install_pkg">Install PKG…</string>
+    <string name="install_pkg_question">Install this package into the PS3 hard disk?</string>
+    <string name="install">Install</string>
+    <string name="installing">Installing %1$s</string>
+    <string name="add_folder">Add folder…</string>
+    <string name="refresh">Refresh</string>
+    <string name="games">Games</string>
+    <string name="no_games">No games yet. Put disc dumps (folders with PS3_GAME), .iso or .pkg files in %1$s, or add a folder.</string>
+    <string name="kind_disc">Disc</string>
+    <string name="kind_iso">ISO</string>
+    <string name="kind_installed">Installed</string>
+    <string name="kind_pkg">Package, tap to install</string>
+    <string name="starting_core">Starting the PS3 core…</string>
+    <string name="booting">Starting %1$s…\nThe first start compiles the game\'s code and can take several minutes.</string>
+    <string name="boot_failed">The game did not start: %1$s</string>
+    <string name="state">%1$s…</string>
+    <string name="done">Done</string>
+    <string name="failed">Failed</string>
+    <string name="reset">Reset</string>
+    <string name="menu_resume">Resume</string>
+    <string name="menu_hide_pad">Hide on-screen controls</string>
+    <string name="menu_show_pad">Show on-screen controls</string>
+    <string name="menu_edit_pad">Edit controls layout</string>
+    <string name="menu_fps">Show/hide FPS</string>
+    <string name="menu_quit">Quit game</string>
+</resources>
