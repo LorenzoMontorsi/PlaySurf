@@ -84,6 +84,12 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(8))
             setBackgroundColor(0xFF0E1420.toInt())
+            // Android 15 draws apps edge to edge: keep clear of the status and navigation bars
+            setOnApplyWindowInsetsListener { v, insets ->
+                val bars = insets.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+                v.setPadding(dp(16) + bars.left, dp(16) + bars.top, dp(16) + bars.right, dp(8) + bars.bottom)
+                insets
+            }
         }
         root.addView(TextView(this).apply {
             text = getString(R.string.app_name); setTextColor(Color.WHITE)
