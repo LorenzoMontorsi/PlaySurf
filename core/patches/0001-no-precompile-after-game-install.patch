@@ -1,0 +1,26 @@
+diff --git a/android/src/armsx3-core.cpp b/android/src/armsx3-core.cpp
+index ab962f4..ac6b586 100644
+--- a/android/src/armsx3-core.cpp
++++ b/android/src/armsx3-core.cpp
+@@ -8019,7 +8019,9 @@ static bool installRap(JNIEnv *env, fs::file &&file, jlong progressId,
+   }
+ 
+   collectGameInfo(env, -1, {std::string(rootPath)});
+-  g_compilationQueue.push(progress, std::move(ebootPath));
++  // PlaySurf: no precompile here. Outside a running game ppu_initialize finds no PPU cache
++  // location and the compile workers crash the app; the game compiles on its first boot.
++  progress.success(1);
+   return true;
+ }
+ 
+@@ -8152,8 +8154,8 @@ static bool installIso(JNIEnv *env, fs::file &&file, jlong progressId) {
+   }
+ 
+   collectGameInfo(env, -1, {destinationPath});
+-  auto ebootPath = locateEbootPath(destinationPath.string());
+-  g_compilationQueue.push(progress, std::move(ebootPath));
++  // PlaySurf: no precompile after installing a disc image, see installKey above.
++  progress.success(1);
+   return true;
+ }
+ 

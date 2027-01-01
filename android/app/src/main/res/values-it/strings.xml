@@ -13,7 +13,7 @@
     <string name="fw_needed">Prima installa il firmware PS3.</string>
     <string name="perm_text">PlaySurf legge i giochi dove sono (cartelle, .iso, .pkg): consenti l\'accesso a tutti i file.</string>
     <string name="perm_button">Consenti accesso ai file</string>
-    <string name="install_pkg">Installa PKG…</string>
+    <string name="install_pkg">Installa PKG/ISO…</string>
     <string name="install_pkg_question">Installare questo pacchetto nell\'hard disk della PS3?</string>
     <string name="install">Installa</string>
     <string name="installing">Installo %1$s</string>
@@ -37,4 +37,5 @@
     <string name="menu_edit_pad">Modifica la disposizione dei controlli</string>
     <string name="menu_fps">Mostra/nascondi FPS</string>
     <string name="menu_quit">Esci dal gioco</string>
+    <string name="iso_not_readable">Non riesco a leggere questa ISO dalla sua posizione. Concedi il permesso per tutti i file, oppure sceglila da File > memoria interna invece che da Download/Recenti.</string>
 </resources>

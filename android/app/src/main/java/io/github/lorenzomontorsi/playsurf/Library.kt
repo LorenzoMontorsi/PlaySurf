@@ -45,6 +45,8 @@ object Library {
     fun scan(ctx: Context): List<Entry> {
         val out = ArrayList<Entry>()
         for (dir in folders(ctx)) scanFolder(dir, out, 0)
+        // disc images the core installed (extracted) into its own games folder
+        scanFolder(File(Core.dataDir(ctx), "config/games"), out, 1)
         val hdd = File(Core.dataDir(ctx), "config/dev_hdd0/game")
         hdd.listFiles()?.sortedBy { it.name }?.forEach { d ->
             val sfo = Sfo.read(File(d, "PARAM.SFO")) ?: return@forEach

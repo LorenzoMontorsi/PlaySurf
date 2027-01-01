@@ -239,6 +239,16 @@ class MainActivity : Activity() {
             }
             REQ_PACKAGE -> {
                 val name = displayName(uri)
+                if (name.endsWith(".iso", true)) {
+                    // A disc image is played from where it is; installing one would copy the
+                    // whole disc (tens of GB) into the app's data.
+                    val file = documentPath(uri)?.takeIf { it.canRead() }
+                    if (file == null) { error(getString(R.string.iso_not_readable)); return }
+                    file.parentFile?.let { Library.addFolder(this, it) }
+                    refresh()
+                    open(Entry(Entry.Kind.ISO, file.nameWithoutExtension, "", file.path, null))
+                    return
+                }
                 runTask(getString(R.string.installing, name)) { id ->
                     contentResolver.openFileDescriptor(uri, "r")!!.use { ARMSX3.instance.install(it.fd, id) }
                 }
@@ -252,6 +262,16 @@ class MainActivity : Activity() {
                 refresh()
             }
         }
+    }
+
+    /** primary:Download/x.iso or raw:/storage/... to a file path readable with the all-files permission. */
+    private fun documentPath(uri: Uri): File? {
+        val id = runCatching { DocumentsContract.getDocumentId(uri) }.getOrNull() ?: return null
+        if (id.startsWith("raw:")) return File(id.removePrefix("raw:"))
+        val parts = id.split(':', limit = 2)
+        if (parts.size != 2 || parts[0].isEmpty() || parts[0].all { it.isDigit() } || parts[0] == "msf") return null
+        val base = if (parts[0] == "primary") Environment.getExternalStorageDirectory().path else "/storage/${parts[0]}"
+        return File(base, parts[1])
     }
 
     private fun displayName(uri: Uri): String =
