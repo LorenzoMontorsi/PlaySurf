@@ -47,6 +47,22 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(buildUi())
+        handleLaunch(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleLaunch(intent)
+    }
+
+    /**
+     * Other apps (frontends, or `adb shell am start`) can start a game directly:
+     * `-e path <folder, .iso or EBOOT.BIN>`, optionally `-e title <name>`.
+     */
+    private fun handleLaunch(i: Intent?) {
+        val path = i?.getStringExtra("path") ?: return
+        i.removeExtra("path")
+        open(Entry(Entry.Kind.DISC, i.getStringExtra("title") ?: File(path).name, "", path, null))
     }
 
     override fun onResume() {

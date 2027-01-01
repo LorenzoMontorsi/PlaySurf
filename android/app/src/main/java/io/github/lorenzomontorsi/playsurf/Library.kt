@@ -70,7 +70,7 @@ object Library {
                     out.add(Entry(Entry.Kind.DISC, sfo["TITLE"] ?: f.name, sfo["TITLE_ID"] ?: "", File(f, "USRDIR/EBOOT.BIN").path,
                         File(f, "ICON0.PNG").takeIf { it.exists() }))
                 }
-                f.isDirectory && depth < 2 -> scanFolder(f, out, depth + 1)
+                f.isDirectory && depth < 5 && !f.name.startsWith(".") -> scanFolder(f, out, depth + 1)
                 f.isFile && f.name.endsWith(".iso", true) ->
                     out.add(Entry(Entry.Kind.ISO, f.nameWithoutExtension, "", f.path, null))
                 f.isFile && f.name.endsWith(".pkg", true) ->
